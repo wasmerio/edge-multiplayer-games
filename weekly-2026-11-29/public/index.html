@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jack &amp; Drift — the little lawn club</title>
+  <meta name="description" content="Read the wind, lob two bowls toward the jack, and outscore friends with the closer landing.">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    { "imports": { "@engine/": "https://edge-multiplayer-games.wasmer.app/engine/1.0.2/" } }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Jack <em>&amp;</em> Drift</h1>
+    <button class="chip" data-engine="mute">sound on</button>
+    <a class="chip" href="https://edge-multiplayer-games.wasmer.app">games ↗</a>
+    <span class="connection" data-engine="status">Opening the clubhouse…</span>
+  </header>
+  <main>
+    <section class="lobby" data-engine="lobby">
+      <div class="notice">
+        <p class="eyebrow">The little lawn club · 2–8 friends</p>
+        <h2>A little wind.<br>A lovely <em>rivalry.</em></h2>
+        <p class="goal">Land your bowls closest to the jack to outscore your friends.</p>
+        <p class="instructions"><b>← → aim. Hold Space for power. Release to bowl.</b> On a phone, use the three pads. Two throws per end; your better landing counts.</p>
+        <div class="club-seal" aria-hidden="true"><i class="chalk"></i><i class="jack"></i><i class="bowl one"></i><i class="bowl two"></i><span>J &amp; D</span></div>
+        <div class="rules-strip">
+          <p><b>01 / Read</b><span>The arrow shows wind drift. Aim against it.</span></p>
+          <p><b>02 / Correct</b><span>Watch your first landing. Make the second count.</span></p>
+          <p><b>03 / Rally</b><span>Four ends. Last two pay double. First to 60 with a clear lead.</span></p>
+        </div>
+      </div>
+      <div class="registration">
+        <p class="eyebrow">Visitors very welcome</p>
+        <h3>Take a place on the lawn.</h3>
+        <label class="field">Your club name
+          <input data-engine="name" maxlength="16" placeholder="e.g. Sunday bowler" autocomplete="nickname">
+        </label>
+        <button class="primary" data-engine="create">Open a lawn</button>
+        <div class="join-row">
+          <input class="code" data-engine="code" maxlength="8" placeholder="CODE" aria-label="Lawn room code">
+          <button data-engine="join">Join friends</button>
+        </div>
+        <div class="room" data-engine="room-info" hidden>
+          <p class="room-heading">Lawn <strong data-engine="room-code"></strong></p>
+          <div class="invite" data-engine="invite" hidden>
+            <span>Send a little invitation</span>
+            <a data-engine="invite-link" href="#"></a>
+            <button class="small" data-engine="copy">Copy invitation</button>
+          </div>
+          <ul class="peers" data-engine="peers"></ul>
+          <div data-engine="host-controls" hidden>
+            <button class="primary" data-engine="start">Let the bowls roll</button>
+          </div>
+          <p class="waiting" data-engine="wait" hidden>The host will open the first end shortly.</p>
+        </div>
+        <p class="etiquette">No collisions. No eliminations. Just two chances to be a little closer.</p>
+      </div>
+    </section>
+    <section class="match" data-engine="game" hidden>
+      <div class="stage">
+        <div class="arena" data-engine="arena">
+          <div class="banner" data-engine="banner" hidden></div>
+        </div>
+        <p class="hud" data-engine="hud"></p>
+        <div class="touch" aria-label="Bowling controls">
+          <button data-engine-touch="aim=-1" aria-label="Aim left"><span class="arrow">↶</span><span>Aim left</span></button>
+          <button class="throw-pad" data-engine-touch="bowl=1" aria-label="Hold for power; release to throw"><b>HOLD</b><span>release to bowl</span></button>
+          <button data-engine-touch="aim=1" aria-label="Aim right"><span class="arrow">↷</span><span>Aim right</span></button>
+        </div>
+      </div>
+      <aside class="scorecard">
+        <div class="score-heading"><h2>The scorecard</h2><span>60 / cup</span></div>
+        <ol class="scores" data-engine="scores"></ol>
+        <button class="primary" data-engine="next" hidden>Next four ends</button>
+        <p class="legend">Chalk rings: <b>5 · 3 · 1</b><br>Closest bowl: <b>+2</b><br>Ends 3 &amp; 4: <b>×2</b></p>
+        <p class="keys">← → or A/D aim. Hold Space or J, release to bowl. The host opens the next round with Enter.</p>
+        <p class="fine-print">The white double ring is you. Numbers match the named racks. A chalk notch on the power ruler estimates range, before wind.</p>
+      </aside>
+    </section>
+  </main>
+  <footer>Jack &amp; Drift <span>•</span> Good bowls. Better company.</footer>
+  <script type="module" src="/client.js"></script>
+</body>
+</html>

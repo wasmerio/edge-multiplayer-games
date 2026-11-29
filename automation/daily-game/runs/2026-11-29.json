@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "slug": "weekly-2026-11-29",
+  "base_sha": "21ed7e368d293ba23469164ae7a2bacd0d86d8d0",
+  "entry": {
+    "slug": "weekly-2026-11-29",
+    "name": "Jack & Drift",
+    "description": "Read the wind, aim and release two bowls toward a shared jack, and outscore friends with your closer landing across four-end lawn matches.",
+    "players": "2 to 8",
+    "source": "weekly-2026-11-29/"
+  },
+  "checks": {
+    "ok": true,
+    "engine": "1.0.2",
+    "simulation": "Game",
+    "schema": "c9e3d1bf",
+    "snapshot": {
+      "bytesPerPlayer": 54,
+      "budget": 100
+    },
+    "fixture": {
+      "events": 3603,
+      "players": 4,
+      "final": {
+        "round": 3,
+        "tick": 1200,
+        "roundOver": true,
+        "scores": [
+          126,
+          90,
+          54,
+          54
+        ]
+      }
+    },
+    "tests": [
+      "test/game.test.mjs"
+    ],
+    "scenarios": 14,
+    "conformance": {
+      "tier": "static",
+      "rows": [
+        "healthz",
+        "create",
+        "join",
+        "link",
+        "slots",
+        "stylesheet",
+        "origin",
+        "pinned",
+        "published",
+        "server",
+        "accumulator",
+        "netcode",
+        "simulation",
+        "schema",
+        "fixture",
+        "budget",
+        "readme",
+        "ledger"
+      ]
+    }
+  },
+  "browser_checks": "pending",
+  "deployment": "pending",
+  "root_catalog": "public/games.json",
+  "upload_filter": ".wasmerignore"
+}
