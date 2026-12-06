@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patchwork Turf — a little garden rivalry</title>
+  <meta name="description" content="Paint paths, bloom across nearby plots and snip your friends' roots before five shared harvests.">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    { "imports": { "@engine/": "https://edge-multiplayer-games.wasmer.app/engine/1.0.2/" } }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Patchwork Turf</h1>
+    <button class="chip" data-engine="mute">sound on</button>
+    <a class="chip" href="https://edge-multiplayer-games.wasmer.app">all games</a>
+    <span class="connection" data-engine="status">Preparing the potting shed…</span>
+  </header>
+  <main>
+    <section class="lobby" data-engine="lobby">
+      <div class="field-notes">
+        <p class="eyebrow">Field notes / 2–8 gardeners</p>
+        <h2>A little land.<br>A lot of <em>rivalry.</em></h2>
+        <p class="pitch">Own the most plots at each harvest: walk to paint, bloom to spread, and snip your friends’ roots.</p>
+        <p class="controls">Use WASD or arrows to walk and Space to bloom — or the thumb stick and Bloom button on a phone.</p>
+        <div class="specimen" aria-hidden="true">
+          <div class="cross-bed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="seed">1</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span>ONE ROOT.<br>NINE PLOTS.</span>
+        </div>
+        <ol class="notes">
+          <li><b>Spread.</b> Bloom roots you for a moment, then paints a cross two plots in every direction.</li>
+          <li><b>Snip.</b> Step onto a rooting rival to cancel their bloom. Nobody is eliminated.</li>
+          <li><b>Harvest.</b> Every six seconds, each plot pays a point. The fifth harvest pays double.</li>
+        </ol>
+        <p class="smallprint">First to 200 with a clear lead wins. The leader’s leaf crown makes Bloom recharge slower. Tied arrivals leave neutral soil.</p>
+      </div>
+      <div class="planting-card">
+        <p class="eyebrow">Reserve a patch</p>
+        <label class="field">Gardener’s name
+          <input data-engine="name" maxlength="16" placeholder="Your garden alias" autocomplete="nickname">
+        </label>
+        <button class="primary" data-engine="create">Open a garden</button>
+        <div class="join-line">
+          <input data-engine="code" maxlength="8" placeholder="CODE" aria-label="Garden room code">
+          <button data-engine="join">Join garden</button>
+        </div>
+        <div class="room" data-engine="room-info" hidden>
+          <p class="eyebrow">Garden <strong data-engine="room-code"></strong></p>
+          <div class="invite" data-engine="invite" hidden>
+            <span>A patch for your friends. Send this link:</span>
+            <a data-engine="invite-link" href="#"></a>
+            <button class="copy" data-engine="copy">Copy invitation</button>
+          </div>
+          <ul class="peers" data-engine="peers"></ul>
+          <div data-engine="host-controls" hidden>
+            <button class="primary" data-engine="start">Let’s plant</button>
+          </div>
+          <p class="wait" data-engine="wait" hidden>The host will open the garden shortly.</p>
+        </div>
+        <p class="smallprint">Five harvests. Thirty seconds of turf trouble. Bring a friend; leave the gardening gloves.</p>
+      </div>
+    </section>
+    <section class="game" data-engine="game" hidden>
+      <div class="stage">
+        <div class="arena" data-engine="arena">
+          <div class="banner" data-engine="banner" hidden></div>
+        </div>
+        <p class="hud" data-engine="hud"></p>
+        <div class="touch">
+          <div class="stick" data-engine-stick="mx,my" role="group" aria-label="Walk: drag the seed in a direction"><i></i></div>
+          <button class="bloom" data-engine-touch="bloom=1" aria-label="Bloom: root and spread a cross">Bloom<span>root &amp; spread</span></button>
+        </div>
+      </div>
+      <aside class="ledger">
+        <h2>The harvest ledger</h2>
+        <ol class="scores" data-engine="scores"></ol>
+        <button class="primary" data-engine="next" hidden>Replant</button>
+        <p class="keys">WASD / arrows walk.<br>Space blooms. Release to bloom again.<br>Host: Enter opens the next garden.</p>
+        <p class="legend">Your seed has a double ring. Outlined crosses are growing roots — step onto their centre to snip.</p>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/client.js"></script>
+</body>
+</html>
