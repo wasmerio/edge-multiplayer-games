@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copperline — a little pressure, a lot of pipe</title>
+  <meta name="description" content="Rotate copper pipes to connect the inlet to the outlet before your friends. Three repairs, one busy workshop, 2–8 players.">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    { "imports": { "@engine/": "https://edge-multiplayer-games.wasmer.app/engine/1.0.2/" } }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Copperline<span class="brand-dot" aria-hidden="true"></span></h1>
+    <button class="chip" data-engine="mute">sound on</button>
+    <a class="chip" href="https://edge-multiplayer-games.wasmer.app">all games</a>
+    <span class="connection" data-engine="status">Opening the workshop…</span>
+  </header>
+  <main>
+    <section class="lobby" data-engine="lobby">
+      <div class="poster">
+        <p class="eyebrow">Pipeworks club / 2–8 engineers</p>
+        <h2>A little pressure.<br>A lot of <em>pipe.</em></h2>
+        <p class="pitch">Rotate the pipes to connect the inlet to the outlet before your friends.</p>
+        <p class="instruction">Arrows or WASD select a tile. Space rotates it. On a phone, use the stick and Rotate.</p>
+        <div class="sample" aria-hidden="true"><span class="port">▶</span><i class="elbow"></i><i class="elbow down"></i><i class="straight"></i><span class="port">◎</span></div>
+        <ol class="promises">
+          <li><b>01</b><span>Follow the water.<small>Bright pipes are connected to the inlet.</small></span></li>
+          <li><b>02</b><span>Seal it first.<small>Everyone gets the same puzzle. First connection earns +2.</small></span></li>
+          <li><b>03</b><span>Finish strong.<small>Repairs pay 3, 5, then 7. Nobody gets knocked out.</small></span></li>
+        </ol>
+      </div>
+      <div class="work-order">
+        <div class="order-heading"><span>Workshop admission</span><b>№ 013</b></div>
+        <label class="field">Name on your bench
+          <input data-engine="name" maxlength="16" placeholder="Chief engineer" autocomplete="nickname">
+        </label>
+        <button class="primary" data-engine="create">Open a workshop</button>
+        <div class="join-row">
+          <input data-engine="code" maxlength="8" placeholder="CODE" aria-label="Workshop code" class="code">
+          <button data-engine="join">Clock in</button>
+        </div>
+        <p class="small">Have an invitation? Enter its workshop code above.</p>
+        <section class="room-slip" data-engine="room-info" hidden>
+          <p class="room-title">Work order <strong data-engine="room-code"></strong></p>
+          <div class="invitation" data-engine="invite" hidden>
+            <span>Send a friend their bench pass.</span>
+            <a data-engine="invite-link" href="#"></a>
+            <button class="chip" data-engine="copy">Copy bench pass</button>
+          </div>
+          <ul class="crew" data-engine="peers"></ul>
+          <div data-engine="host-controls" hidden><button class="primary" data-engine="start">Start the repair shift</button></div>
+          <p class="small" data-engine="wait" hidden>The workshop host will ring us in.</p>
+        </section>
+        <p class="stamp">Three repairs · 42 seconds<br>First to 30 with a clear lead</p>
+      </div>
+    </section>
+    <section class="game-layout" data-engine="game" hidden>
+      <div class="bench">
+        <div class="arena" data-engine="arena"><div class="banner" data-engine="banner" hidden></div></div>
+        <p class="hud" data-engine="hud"></p>
+        <div class="touch">
+          <div class="stick" data-engine-stick="mx,my" role="group" aria-label="Select a pipe: drag left, right, up or down"><i></i><span aria-hidden="true">SELECT</span></div>
+          <button class="rotate" data-engine-touch="turn=1" aria-label="Rotate selected pipe clockwise"><span aria-hidden="true">↻</span>ROTATE</button>
+        </div>
+      </div>
+      <aside class="ledger">
+        <h2>Bench ledger <span> / points</span></h2>
+        <ol class="scores" data-engine="scores"></ol>
+        <button class="primary" data-engine="next" hidden>Next repair shift</button>
+        <p class="keys">Arrows / WASD select.<br>Space / X rotates.<br>Host: Enter opens the next shift.</p>
+        <p class="legend">▶ Inlet &nbsp; ◎ Outlet<br>Square outline = your wrench.<br>Unused pipes can stay dry.</p>
+      </aside>
+    </section>
+  </main>
+  <footer>Good connections make good company.</footer>
+  <script type="module" src="/client.js"></script>
+</body>
+</html>
