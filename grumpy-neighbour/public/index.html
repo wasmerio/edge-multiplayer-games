@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grumpy Neighbour</title>
+  <meta name="description" content="Walk the street as a team and cheer up every grumpy neighbour, one silly challenge at a time.">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    { "imports": { "@engine/": "https://edge-multiplayer-games.wasmer.app/engine/1.0.2/" } }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <h1>Grumpy Neighbour</h1>
+    <nav class="chips">
+      <button class="quiet" data-engine="mute">sound on</button>
+      <a class="home" href="https://edge-multiplayer-games.wasmer.app">all games</a>
+    </nav>
+    <span class="status" data-engine="status">connecting</span>
+  </header>
+
+  <main>
+    <!-- The title screen: the street behind, one sheet in front. How to play is told after the start. -->
+    <section class="lobby" data-engine="lobby">
+      <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+      <div class="snow" aria-hidden="true"></div>
+      <div class="hero">
+        <p class="wordmark" aria-hidden="true">Grumpy <br>Neighbour</p>
+        <p class="pitch"><span class="wide">Everyone on this street is in a mood. Go door to door with your friends and cheer them up.</span><span class="tall">Cheer up every grumpy neighbour, door by door.</span></p>
+      </div>
+      <div class="sheet">
+        <div class="entry">
+          <label class="field">Your name
+            <input data-engine="name" maxlength="16" placeholder="Name" autocomplete="nickname">
+          </label>
+          <button class="primary wide" data-engine="create">Open a room</button>
+          <div class="joining">
+            <label class="field">Have a code?
+              <input class="code" data-engine="code" maxlength="8" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            </label>
+            <button data-engine="join">Join</button>
+          </div>
+        </div>
+        <div class="room" data-engine="room-info" hidden>
+          <p class="room-code"><span>Room</span> <strong data-engine="room-code"></strong></p>
+          <div class="invite" data-engine="invite" hidden>
+            <a data-engine="invite-link" href="#"></a>
+            <button class="quiet" data-engine="copy">Copy link</button>
+          </div>
+          <ul class="peers" data-engine="peers"></ul>
+          <div class="hosting" data-engine="host-controls" hidden>
+            <label class="field saves" id="saves" hidden>Neighbourhood
+              <select id="save-list"></select>
+            </label>
+            <button class="primary wide" data-engine="start">Start the game</button>
+          </div>
+          <p class="wait" data-engine="wait" hidden>The host starts the game.</p>
+        </div>
+        <p class="refused" id="refused" role="alert" hidden></p>
+        <p class="lab-note" id="lab-note" hidden></p>
+        <p class="fine">For one to eight. Some doors want your microphone or camera: you set them up after the start.</p>
+      </div>
+    </section>
+
+    <!-- The street fills the window; everything else lies on top of it. -->
+    <section class="game" data-engine="game" hidden>
+      <div class="stage">
+        <div class="arena" data-engine="arena">
+          <div class="banner" data-engine="banner" hidden></div>
+        </div>
+        <div class="street" id="street"></div>
+        <ol class="scores" data-engine="scores"></ol>
+        <div class="under">
+          <div class="prompt">
+            <p class="mode" id="mode" hidden></p>
+            <p class="do" id="do" aria-live="polite"></p>
+            <p class="hud" data-engine="hud"></p>
+            <button class="primary next" data-engine="next" hidden>Next street</button>
+          </div>
+          <div class="panel" id="panel" aria-live="polite"></div>
+          <div class="touch">
+            <div class="stick" data-engine-stick="mx,my" role="group" aria-label="Walk: drag in any direction"><i></i></div>
+            <button class="bell" data-engine-touch="act=1" aria-label="Ring, knock or jingle">RING</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/client.js"></script>
+</body>
+</html>

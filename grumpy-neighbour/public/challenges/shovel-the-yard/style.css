@@ -1,0 +1,7 @@
+/* Shovel the Yard: the arrow pad for touch screens. */
+.shovel-pad { display: grid; grid-template-columns: repeat(3, 3.2rem); gap: 0.4rem; justify-content: center; }
+.shovel-key { height: 3.2rem; border-radius: var(--radius); border: 2px solid var(--line); background: var(--plate); color: var(--ink); font-size: 1.4rem; }
+.shovel-key:nth-child(1) { grid-column: 2; }
+.shovel-key:nth-child(2) { grid-column: 1; grid-row: 2; }
+.shovel-key:nth-child(3) { grid-column: 2; grid-row: 2; }
+.shovel-key:nth-child(4) { grid-column: 3; grid-row: 2; }

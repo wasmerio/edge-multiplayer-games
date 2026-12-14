@@ -1,0 +1,8 @@
+.mitten-sign { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin-bottom: 8px; background: var(--plate); border: 2px solid var(--gold); border-radius: var(--radius); }
+.mitten-words { margin: 0; color: var(--ink); font-weight: 700; text-transform: capitalize; }
+.mitten-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; }
+.mitten-cell { padding: 3px 0; display: flex; justify-content: center; background: var(--field); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.mitten-cell:disabled { cursor: default; }
+.mitten-cell[data-state="mine"] { border-color: var(--gold); }
+.mitten-cell[data-state="answer"] { border-color: var(--pine); background: var(--plate); }
+.mitten-cell[data-state="wrong"] { border-color: #ff8a5c; opacity: 0.6; }

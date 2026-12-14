@@ -1,0 +1,8 @@
+/* Right Door: this player's clues and one key per door. */
+.right-door-title { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.right-door-clues { margin: 0.25rem 0 0.5rem; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
+.right-door-clues li { padding: 0.25rem 0.6rem; border: 1.5px solid var(--gold); border-radius: var(--radius); background: var(--field); color: var(--gold); font-weight: 800; letter-spacing: 0.02em; }
+.right-door-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; }
+.right-door-keys button { min-height: 2.4rem; padding: 0.2rem; font-size: 1.05rem; }
+@media (min-width: 700px) { .right-door-title, .right-door-clues, .right-door-keys { max-width: 14rem; } }
+.right-door-keys button[data-on="1"] { background: var(--gold); border-color: var(--gold); color: var(--night); }

@@ -1,0 +1,5 @@
+/* Laa or Shh: the two big hold pads that stand in for the microphone. */
+.laa-or-shh-pads { display: flex; gap: 8px; margin: 6px 0; }
+.laa-or-shh-pad { flex: 1; min-height: 56px; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; }
+.laa-or-shh-pad.laa-or-shh-laa { border-color: var(--gold); color: var(--gold); }
+.laa-or-shh-pad.laa-or-shh-shh { border-color: #8fd3ff; color: #8fd3ff; }

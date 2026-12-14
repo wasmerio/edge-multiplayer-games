@@ -1,0 +1,5 @@
+/* Herd the Reindeer: the tappable row that stands in for the camera. */
+.herd-pad { display: flex; gap: 4px; margin-top: 8px; }
+.herd-pad[hidden] { display: none; }
+.herd-pad-key { flex: 1; min-width: 0; min-height: 44px; border: 2px solid var(--gold); border-radius: var(--radius); background: var(--plate); color: var(--ink); font-weight: 800; font-size: 16px; touch-action: none; }
+.herd-pad-key:active { background: var(--gold); color: var(--night); }

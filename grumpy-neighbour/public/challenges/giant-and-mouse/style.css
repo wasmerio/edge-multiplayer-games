@@ -1,0 +1,8 @@
+/* Giant and Mouse: tappable pitch and volume choices for a player without a microphone. */
+.giant-and-mouse-stand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.giant-and-mouse-stand button {
+  min-width: 76px; min-height: 48px; padding: 6px 12px; border-radius: var(--radius); border: 2px solid var(--line);
+  background: var(--plate); color: var(--ink); font: inherit; font-weight: 700;
+}
+.giant-and-mouse-stand button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.giant-and-mouse-stand .giant-and-mouse-gap { flex-basis: 100%; height: 0; }

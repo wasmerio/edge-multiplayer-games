@@ -1,0 +1,2 @@
+.frozen-pond-pad { display: grid; grid-template-columns: repeat(4, 3rem); gap: 0.4rem; justify-content: center; margin-top: 0.5rem; }
+.frozen-pond-key { height: 3rem; border-radius: var(--radius); border: 2px solid var(--line); background: var(--plate); color: var(--ink); font-size: 1.2rem; touch-action: manipulation; }

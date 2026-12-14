@@ -1,0 +1,6 @@
+.tl-plugs { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+.tl-plug { min-width: 52px; min-height: 52px; font: 800 20px/1 inherit; border-radius: var(--radius); border: 2px solid var(--line); background: var(--plate); color: var(--ink); }
+.tl-plug:disabled { opacity: 0.5; }
+.tl-plug[data-state="picked"] { border-color: var(--gold); }
+.tl-plug[data-state="right"] { background: var(--pine); color: var(--night); }
+.tl-plug[data-state="wrong"] { background: #ff8a5c; color: var(--night); }

@@ -1,0 +1,7 @@
+/* Sled Run: the two steering buttons in the panel. */
+.sled-run-keys { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
+.sled-run-key {
+  flex: 1; max-width: 160px; padding: 10px 0; font: inherit; font-weight: 800; color: var(--ink);
+  background: var(--plate); border: 2px solid var(--line); border-radius: var(--radius); touch-action: manipulation;
+}
+.sled-run-key:active { border-color: var(--gold); color: var(--gold); }

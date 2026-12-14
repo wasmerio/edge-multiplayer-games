@@ -1,0 +1,20 @@
+/* No Repeats: the gift cards in the panel. */
+.no-repeats-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 6px; max-width: 400px; margin: 0 auto; }
+.no-repeats-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 52px; padding: 4px 2px; border: 2px solid var(--line); border-radius: var(--radius);
+  background: var(--field); color: var(--ink); font: inherit; cursor: default; touch-action: manipulation;
+}
+.no-repeats-grid[data-open="1"] .no-repeats-card { border-color: var(--gold); cursor: pointer; }
+.no-repeats-big .no-repeats-card { min-height: 64px; }
+.no-repeats-big .no-repeats-pic { font-size: 26px; }
+.no-repeats-pic { font-size: 22px; line-height: 1; }
+.no-repeats-word { font-size: 12px; font-weight: 700; }
+.no-repeats-card[data-state="chosen"] { outline: 3px solid var(--gold); }
+.no-repeats-card[data-state="fresh"] { background: var(--pine); border-color: var(--pine); color: var(--night); }
+.no-repeats-card[data-state="repeat"] { background: #ff8a5c; border-color: #ff8a5c; color: var(--night); }
+.no-repeats-card[data-state="picked"] { opacity: 0.3; }
+.no-repeats-box { position: relative; width: 40px; height: 34px; border-radius: 5px; background: var(--wrap); overflow: hidden; }
+.no-repeats-box::before, .no-repeats-box::after { content: ""; position: absolute; background: var(--ribbon); }
+.no-repeats-box::before { left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); }
+.no-repeats-box::after { top: 50%; left: 0; right: 0; height: 8px; transform: translateY(-50%); }

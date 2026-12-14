@@ -1,0 +1,4 @@
+/* Four Candles: the tap-to-relight buttons beside the camera preview. */
+.four-candles-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.four-candles-pad { min-height: 52px; border: 2px solid var(--gold); border-radius: var(--radius); background: var(--plate); color: var(--ink); font-weight: 800; touch-action: none; user-select: none; }
+.four-candles-pad[data-on] { background: var(--gold); color: var(--night); }

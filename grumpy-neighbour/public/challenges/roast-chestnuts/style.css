@@ -1,0 +1,9 @@
+/* Roast Chestnuts: one button per pan in the panel. */
+.roast-chestnuts-row { display: flex; gap: 0.5rem; justify-content: center; margin: 0 0 0.4rem; }
+.roast-chestnuts-pan {
+  flex: 1 1 0; min-width: 4.2rem; min-height: 3rem; padding: 0.3rem 0.5rem;
+  font: inherit; font-weight: 800; color: var(--ink); background: var(--plate);
+  border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; touch-action: manipulation;
+}
+.roast-chestnuts-pan[data-state="ready"] { border-color: var(--gold); color: var(--gold); }
+.roast-chestnuts-pan[data-state="burnt"] { color: var(--muted); border-style: dashed; }

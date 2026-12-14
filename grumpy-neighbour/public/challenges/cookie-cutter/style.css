@@ -1,0 +1,16 @@
+/* Cookie Cutter: the cutters in the panel, one tappable button each. */
+.cookie-cutter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; pointer-events: auto; }
+.cookie-cutter-opt {
+  --cc: 13px;
+  position: relative; display: grid; place-items: center; min-width: 82px; min-height: 82px; padding: 14px 8px 6px;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--field); color: var(--ink);
+  font: inherit; cursor: pointer; touch-action: manipulation;
+}
+.cookie-cutter-opt:disabled { cursor: default; }
+.cookie-cutter-opt[data-state="picked"] { border-color: var(--gold); }
+.cookie-cutter-opt[data-state="right"] { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+.cookie-cutter-opt[data-state="wrong"] { border-color: #ff8a5c; opacity: 0.6; }
+.cookie-cutter-opt[data-state="wrong"] .cookie-cutter-cell { background: #ff8a5c; }
+.cookie-cutter-grid { display: grid; gap: 1px; }
+.cookie-cutter-cell { width: var(--cc); height: var(--cc); border-radius: 2px; background: var(--gold); }
+.cookie-cutter-num { position: absolute; left: 5px; top: 2px; font-size: 11px; font-weight: 700; color: var(--muted); }

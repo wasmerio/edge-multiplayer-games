@@ -1,0 +1,26 @@
+/* What's Missing: the pictures to choose from, each a small wrapped gift. */
+.whats-missing-ask { margin: 0 0 8px; font-weight: 800; color: var(--gold); text-align: center; }
+.whats-missing-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 8px; }
+.whats-missing-options[hidden] { display: none; }
+.whats-missing-option {
+  width: 76px; height: 76px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--field); border: 3px solid var(--line); border-radius: var(--radius);
+}
+.whats-missing-option:disabled { cursor: default; }
+.whats-missing-option[data-state="picked"] { border-color: var(--gold); }
+.whats-missing-option[data-state="right"] { border-color: var(--pine); box-shadow: 0 0 12px var(--pine); }
+.whats-missing-option[data-state="wrong"] { border-color: #ff8a5c; opacity: 0.6; }
+.whats-missing-gift {
+  position: relative; width: 44px; height: 44px; border-radius: 5px; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 41%, var(--ribbon) 41% 59%, transparent 59%),
+    linear-gradient(0deg, transparent 41%, var(--ribbon) 41% 59%, transparent 59%),
+    var(--wrap);
+}
+.whats-missing-gift[data-shape="1"] { width: 34px; height: 54px; }
+.whats-missing-gift[data-shape="2"] { width: 56px; height: 34px; }
+.whats-missing-gift::before, .whats-missing-gift::after {
+  content: ""; position: absolute; top: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--ribbon);
+}
+.whats-missing-gift::before { left: calc(50% - 12px); }
+.whats-missing-gift::after { left: 50%; }

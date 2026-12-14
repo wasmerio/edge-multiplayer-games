@@ -1,0 +1,8 @@
+/* Lost Note: the three-key voice for players without a microphone. */
+.lost-note-pad { display: flex; gap: 8px; margin-top: 8px; }
+.lost-note-pad button {
+  flex: 1; min-height: 56px; border-radius: var(--radius); border: 2px solid var(--line);
+  background: var(--plate); color: var(--ink); font: inherit; font-weight: 800; letter-spacing: 0.06em;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.lost-note-pad button[data-down] { background: var(--gold); color: var(--night); }

@@ -1,0 +1,19 @@
+/* Snowflake Fold: the tappable squares of the blank half. */
+.snowflake-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 2.6rem);
+  gap: 0.3rem;
+  margin: 0.4rem 0;
+}
+.snowflake-cell {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--ink);
+  cursor: pointer;
+}
+.snowflake-cell[data-on="1"] {
+  background: var(--night);
+  border-color: var(--gold);
+}

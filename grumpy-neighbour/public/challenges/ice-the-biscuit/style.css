@@ -1,0 +1,14 @@
+/* Ice the Biscuit: the biscuit in the panel, which takes the finger or the mouse. */
+.ice-the-biscuit-board {
+  display: block;
+  width: min(100%, 270px, 34vh);
+  aspect-ratio: 1;
+  margin: 0 auto 6px;
+  border-radius: var(--radius);
+  background: var(--field);
+  border: 1px solid var(--line);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ice-the-biscuit-board[data-mine="1"] { cursor: crosshair; }

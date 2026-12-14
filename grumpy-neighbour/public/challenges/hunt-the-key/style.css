@@ -1,0 +1,8 @@
+/* Hunt the Key: the lantern's slider in the panel. */
+.hunt-the-key-slider {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0;
+  accent-color: var(--gold);
+}

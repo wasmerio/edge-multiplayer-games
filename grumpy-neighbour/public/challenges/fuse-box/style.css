@@ -1,0 +1,7 @@
+/* Fuse Box: the switches in the panel. */
+.fuse-box-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; pointer-events: auto; }
+.fuse-box-switch {
+  min-width: 5rem; padding: 0.6rem 0.9rem; font: inherit; font-weight: 800; color: var(--ink); background: var(--plate);
+  border: 3px solid var(--fuse-box-mine, var(--gold)); border-radius: var(--radius); cursor: pointer; touch-action: manipulation;
+}
+.fuse-box-switch:disabled { opacity: 0.5; cursor: default; }

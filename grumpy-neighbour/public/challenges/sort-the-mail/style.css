@@ -1,0 +1,13 @@
+/* Sort the Mail: the pile of envelopes in the panel. */
+.challenge > .sort-the-mail-rule { text-align: center; font-weight: 800; font-size: 1.05rem; color: var(--gold); }
+.challenge > .sort-the-mail-rule[data-high="1"] { color: #ff8a5c; }
+.sort-the-mail-pile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; padding: 0.5rem; background: var(--plate); border-radius: 14px; }
+.sort-the-mail-env {
+  position: relative; min-height: 3.1rem; padding: 0.9rem 0.1rem 0.2rem; overflow: hidden; touch-action: manipulation;
+  font: 800 1.35rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--night); background: var(--ink); border: 2px solid var(--line); border-radius: 8px;
+}
+/* The flap. */
+.sort-the-mail-env::before { content: ""; position: absolute; inset: 0 0 58% 0; background: rgba(11, 18, 38, 0.16); clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+.sort-the-mail-env:disabled { opacity: 0.85; }
+.sort-the-mail-env[data-state="gone"] { visibility: hidden; }
+.sort-the-mail-env[data-state="wrong"] { background: #ff8a5c; transform: rotate(-4deg); }

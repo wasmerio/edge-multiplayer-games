@@ -1,0 +1,8 @@
+/* Ding Dong Echo: five pads, low to high, that stand in for the microphone. */
+.ding-dong-echo-pads { display: flex; gap: 6px; align-items: flex-end; margin-top: 6px; max-width: 260px; }
+.ding-dong-echo-pad {
+  flex: 1; min-width: 34px; height: calc(28px + var(--rise, 0) * 5px); padding: 0;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--plate); color: var(--ink);
+  font: inherit; font-weight: 800; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.ding-dong-echo-pad:active { background: var(--gold); color: var(--night); }

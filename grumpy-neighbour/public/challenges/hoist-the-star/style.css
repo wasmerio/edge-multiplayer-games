@@ -1,0 +1,4 @@
+/* Hoist the Star: the arrow pad for touch screens. */
+.hoist-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.hoist-key { padding: 6px 0; font-size: 1.4rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--plate); color: var(--ink); touch-action: none; }
+.hoist-key:disabled { opacity: 0.3; }

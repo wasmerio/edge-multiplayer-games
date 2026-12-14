@@ -1,0 +1,21 @@
+/* Bare Thermometer: the scale to tap, in the panel. */
+.bare-thermometer { padding: 30px 14px 0; }
+.bare-thermometer-tube {
+  position: relative; height: 52px; border-radius: 12px; border: 2px solid var(--line);
+  background: linear-gradient(90deg, #4d8dff, #dfe8f5 45%, #ffd166 72%, #e84a5f);
+  touch-action: none; user-select: none;
+}
+.bare-thermometer-tube[data-live="1"] { cursor: crosshair; box-shadow: 0 0 0 3px var(--gold); }
+.bare-thermometer-tick { position: absolute; top: 0; width: 2px; height: 16px; margin-left: -1px; background: rgba(8, 12, 28, 0.7); pointer-events: none; }
+.bare-thermometer-pin {
+  position: absolute; top: -7px; bottom: -7px; width: 6px; margin-left: -3px; border-radius: 3px;
+  background: var(--night); outline: 2px solid var(--ink); pointer-events: none;
+}
+.bare-thermometer-pin[hidden] { display: none; }
+.bare-thermometer-pin[data-kind="truth"] { background: var(--pine); outline-color: var(--night); }
+.bare-thermometer-pin[data-kind="truth"]::after {
+  content: attr(data-label); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  padding-bottom: 3px; font-weight: 800; color: var(--pine); white-space: nowrap;
+}
+.bare-thermometer-labels { position: relative; height: 1.6em; margin-top: 8px; font-weight: 800; color: var(--ink); }
+.bare-thermometer-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; padding: 0 5px; border-radius: 6px; background: var(--night); }

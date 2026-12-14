@@ -1,0 +1,7 @@
+/* Coat Check: the rack of hats in the panel. */
+.coat-rack { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.coat-hat { width: 5.6rem; height: 5.6rem; padding: 0.4rem; background: var(--plate); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.coat-hat canvas { width: 100%; height: 100%; }
+.coat-hat:disabled { opacity: 0.55; cursor: default; }
+.coat-hat[data-state="right"] { border-color: var(--gold); }
+.coat-hat[data-state="wrong"] { border-color: #ff8a5c; }

@@ -1,0 +1,46 @@
+/* Delivery Route: the grid of houses in the panel. */
+.delivery-route-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 2.6rem);
+  gap: 0.35rem;
+  justify-content: center;
+  margin: 0.4rem 0;
+}
+
+.delivery-route-house {
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: default;
+}
+
+.delivery-route-grid[data-open="1"] .delivery-route-house {
+  border-color: var(--gold);
+  cursor: pointer;
+}
+
+.delivery-route-house[data-state="start"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--night);
+}
+
+.delivery-route-house[data-state="end"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--night);
+}
+
+.delivery-route-house[data-state="miss"] {
+  background: #ff8a5c;
+  border-color: #ff8a5c;
+  color: var(--night);
+}

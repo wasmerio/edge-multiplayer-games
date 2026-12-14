@@ -1,0 +1,5 @@
+/* Full House: the number pad. */
+.fh-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.fh-key { padding: 10px 0; font: inherit; font-size: 1.2rem; font-weight: 800; color: var(--ink); background: var(--plate); border: 2px solid var(--line); border-radius: var(--radius); }
+.fh-key:disabled { opacity: 0.5; }
+.fh-key[data-state="chosen"] { background: var(--gold); color: var(--night); opacity: 1; }

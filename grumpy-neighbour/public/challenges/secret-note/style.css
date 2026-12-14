@@ -1,0 +1,11 @@
+/* Secret Note: the key line and the letter tiles. */
+.sn-key { margin: 0 0 8px; font-weight: 800; font-size: 1.2rem; color: var(--gold); text-align: center; letter-spacing: 0.04em; }
+[data-covered="1"] .sn-key { color: var(--muted); }
+.sn-tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sn-tile {
+  min-width: 52px; height: 52px; border-radius: var(--radius); border: 2px solid var(--line);
+  background: var(--plate); color: var(--ink); font: inherit; font-size: 1.4rem; font-weight: 900; cursor: pointer;
+}
+.sn-tile:not(:disabled):active { background: var(--gold); color: var(--night); }
+.sn-tile:disabled { opacity: 0.45; cursor: default; }
+.sn-state { margin: 6px 0 0; min-height: 1.2em; text-align: center; color: var(--muted); }

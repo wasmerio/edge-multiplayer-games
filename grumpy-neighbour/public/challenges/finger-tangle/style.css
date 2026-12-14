@@ -1,0 +1,24 @@
+/* Finger Tangle: the six touch pads in the panel. */
+.finger-tangle-pads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 0.4fr repeat(3, 1fr);
+  gap: 6px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.finger-tangle-pad {
+  min-height: 76px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--plate);
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 1.1rem;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.finger-tangle-pad:nth-child(4) { grid-column: 5; }
+.finger-tangle-pad[data-state="lit"] { border-color: var(--gold); color: var(--gold); }
+.finger-tangle-pad[data-state="down"] { background: var(--gold); border-color: var(--gold); color: var(--night); }

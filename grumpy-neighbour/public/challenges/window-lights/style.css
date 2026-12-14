@@ -1,0 +1,12 @@
+/* Window Lights: the neighbour's windows as a small house front in the panel. */
+.window-lights-house { justify-self: center; width: min(100%, calc(var(--cols, 2) * 5.4rem)); display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 0.45rem; padding: 0.55rem; background: var(--plate); border: 1.5px solid var(--line); border-radius: 14px; }
+.window-lights-pane { min-height: 3.3rem; padding: 0; background: var(--field); border: 2px solid var(--line); border-radius: 9px 9px 4px 4px; color: var(--muted); font-size: 0.85rem; cursor: default; touch-action: manipulation; }
+.window-lights-house[data-open="1"] .window-lights-pane { cursor: pointer; border-color: var(--gold); color: var(--ink); }
+.window-lights-pane[data-state="lit"] { background: var(--gold); border-color: #fff; color: var(--night); box-shadow: 0 0 18px var(--gold); }
+.window-lights-pane[data-state="hit"] { background: var(--pine); border-color: var(--pine); color: var(--night); }
+.window-lights-pane[data-state="miss"] { background: #ff8a5c; border-color: #ff8a5c; color: var(--night); }
+@media (max-aspect-ratio: 5/4) {
+  .window-lights-house { gap: 0.3rem; padding: 0.4rem; }
+  .window-lights-house { width: min(100%, calc(var(--cols, 2) * 6.4rem)); }
+  .window-lights-pane { min-height: 3.2rem; }
+}

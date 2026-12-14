@@ -1,0 +1,9 @@
+/* Snow Charades: the word buttons and the actor's secret word. */
+.snowc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.snowc-option { display: flex; gap: 0.5rem; align-items: center; padding: 0.7rem 0.8rem; font: inherit; font-weight: 800; color: var(--ink); background: var(--plate); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.snowc-option:disabled { cursor: default; opacity: 0.8; }
+.snowc-option[data-state="chosen"] { border-color: var(--gold); }
+.snowc-option[data-state="right"] { border-color: var(--pine); }
+.snowc-option[data-state="wrong"] { border-color: #ff8a5c; }
+.snowc-num { color: var(--muted); font-weight: 700; }
+.snowc-secret { margin: 0; font-size: 1.6rem; font-weight: 900; color: var(--gold); text-align: center; }

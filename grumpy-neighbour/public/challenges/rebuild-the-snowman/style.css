@@ -1,0 +1,3 @@
+.rebuild-piles { display: flex; gap: 0.6rem; margin-top: 0.4rem; }
+.rebuild-pile { flex: 1; min-height: 2.6rem; padding: 0.4rem 0.6rem; border-radius: var(--radius); border: 2px solid var(--line); background: var(--plate); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.rebuild-pile[data-goal="1"] { border-color: var(--gold); }

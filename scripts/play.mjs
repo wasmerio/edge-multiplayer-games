@@ -20,6 +20,8 @@ const SETUP_MS = 30000;
 const DEFAULT_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'Space'];
 // Offline name resolution cannot answer mDNS candidates, so peers exchange plain loopback addresses.
 const LOOPBACK_RTC = ['--disable-features=WebRtcHideLocalIpsWithMdns'];
+// A test tone and a moving test picture stand in for the microphone and the camera, and nobody is asked.
+const FAKE_MEDIA = ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'];
 const IGNORED_ERRORS = /\/favicon\.ico\)?$/;
 
 export const USAGE = `usage: node scripts/play.mjs <game-dir> [options]
@@ -47,6 +49,10 @@ headless browser, starts a match, plays it and tears everything down.
   --seed <n>       seed of the random players (default 1)
   --no-late        do not add the late-joining spectator
   --online         let the pages reach other origins (default: denied, as in the soak run)
+  --query <text>   extra query parameters for every page, such as a game's own test mode: "lab=doorbell&fake=1"
+  --fake-media     give every page the browser's fake microphone and camera, with permission granted
+  --full-page      screenshots show the whole page, not only what fits the screen
+  --desktop <WxH>  the size of the desktop pages (default ${DESKTOP.width}x${DESKTOP.height}), for a game that fills its window
   --port <n>       port for the game's server (default: a free one)
   --json <file>    also write the summary there
   --help
@@ -101,6 +107,14 @@ export function parseArgs(argv) {
     else if (arg === '--phone') options.phone = true;
     else if (arg === '--no-late') options.late = false;
     else if (arg === '--online') options.online = true;
+    else if (arg === '--query') options.query = value().replace(/^[?&]/, '');
+    else if (arg === '--fake-media') options.fakeMedia = true;
+    else if (arg === '--full-page') options.fullPage = true;
+    else if (arg === '--desktop') {
+      const [width, height] = value().split('x').map(Number);
+      if (!(width >= 320 && height >= 240)) throw new Error('--desktop takes a size such as 1600x900');
+      options.desktop = { width, height };
+    }
     else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
     else if (!options.game) options.game = arg;
     else throw new Error(`unexpected argument ${arg}`);
@@ -225,12 +239,12 @@ export async function runPlay(options) {
     closers.push(server.stop);
     summary.origin = server.origin;
 
-    const browser = await launch({ executable, offline: !options.online, args: LOOPBACK_RTC });
+    const browser = await launch({ executable, offline: !options.online, args: options.fakeMedia ? [...LOOPBACK_RTC, ...FAKE_MEDIA] : LOOPBACK_RTC });
     closers.push(() => browser.close());
 
     const open = async (label, url, { phone = false } = {}) => {
       const page = await browser.newPage();
-      const size = phone ? PHONE : DESKTOP;
+      const size = phone ? PHONE : options.desktop ?? DESKTOP;
       await page.cdp('Emulation.setDeviceMetricsOverride', { ...size, deviceScaleFactor: phone ? 2 : 1, mobile: phone });
       if (phone) await page.cdp('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
       // Without this a page behind another one stops rendering frames.
@@ -240,7 +254,7 @@ export async function runPlay(options) {
     };
     const shoot = async (entry, name) => {
       if (!shotDir) return;
-      const { data } = await entry.page.cdp('Page.captureScreenshot', { format: 'png' });
+      const { data } = await entry.page.cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: Boolean(options.fullPage) });
       const file = path.join(shotDir, `${name}.png`);
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
       summary.shots.push(file);
@@ -249,7 +263,7 @@ export async function runPlay(options) {
     const tap = async (entry, code) => { await key(entry, 'rawKeyDown', code); await key(entry, 'keyUp', code); };
 
     for (const [name, phone] of [['01-lobby-desktop', false], ['02-lobby-phone', true]]) {
-      const plain = await open('lobby', `${server.origin}/`, { phone });
+      const plain = await open('lobby', `${server.origin}/${options.query ? `?${options.query}` : ''}`, { phone });
       await plain.page.waitFor(() => globalThis.__engine, { timeout: SETUP_MS });
       await sleep(400);
       await shoot(plain, name);
@@ -257,12 +271,13 @@ export async function runPlay(options) {
       await plain.page.close();
     }
 
-    const host = await open('host', `${server.origin}/?create=1`);
+    const extra = options.query ? `&${options.query}` : '';
+    const host = await open('host', `${server.origin}/?create=1${extra}`);
     const pages = [host];
     const room = await host.page.waitFor(() => globalThis.__engine?.state().room, { timeout: SETUP_MS });
     summary.room = room;
     for (let i = 1; i <= options.guests; i++) {
-      pages.push(await open(`guest-${i}`, `${server.origin}/?room=${room}`, { phone: options.phone && i === 1 }));
+      pages.push(await open(`guest-${i}`, `${server.origin}/?room=${room}${extra}`, { phone: options.phone && i === 1 }));
     }
     try {
       await host.page.waitFor((n) => globalThis.__engine.state().peers.filter((p) => p.channel === 'open').length === n, { timeout: SETUP_MS, args: [options.guests] });
@@ -350,7 +365,7 @@ export async function runPlay(options) {
         for (const entry of pages) await (entry.phone ? playPhone(entry, step) : playKeys(entry));
       }
       if (options.late && !spectator && elapsed > Math.min(2500, total / 3)) {
-        spectator = await open('spectator', `${server.origin}/?room=${room}`);
+        spectator = await open('spectator', `${server.origin}/?room=${room}${extra}`);
         await spectator.page.waitFor(() => globalThis.__engine?.state().players > 0, { timeout: 10000 }).catch(() => {});
         await sleep(600);
         await shoot(spectator, '06-spectator');

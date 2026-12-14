@@ -1,0 +1,8 @@
+/* Catch the Cat: the six tappable windows in the panel. */
+.catch-the-cat-grid { display: grid; grid-template-columns: repeat(3, minmax(3.2rem, 1fr)); gap: 0.4rem; margin: 0.3rem 0; pointer-events: auto; }
+.catch-the-cat-pane { min-height: 2.8rem; padding: 0.2rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--field); color: var(--muted); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; user-select: none; }
+.catch-the-cat-pane[data-state="cat"] { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.catch-the-cat-pane[data-state="dog"] { background: #ff8a5c; border-color: #ff8a5c; color: var(--night); }
+.catch-the-cat-pane[data-state="got"] { border-color: var(--gold); color: var(--gold); }
+.catch-the-cat-pane[data-state="woof"] { border-color: #ff8a5c; color: #ff8a5c; }
+.catch-the-cat-grid[data-watch="1"] .catch-the-cat-pane { pointer-events: none; cursor: default; }

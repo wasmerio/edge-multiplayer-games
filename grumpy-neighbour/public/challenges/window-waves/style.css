@@ -1,0 +1,12 @@
+/* Window Waves: the camera preview with its three windows outlined, and the pads that stand in for a camera. */
+.window-waves-view { position: relative; display: block; width: 100%; max-width: 200px; aspect-ratio: 4 / 3; margin: 0 auto; line-height: 0; }
+.window-waves-view > :not(.window-waves-zone) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.window-waves-zone { position: absolute; border: 2px dashed var(--ink); border-radius: 6px; opacity: 0.55; pointer-events: none; }
+.window-waves-zone[data-on="1"] { border-style: solid; border-color: var(--gold); opacity: 1; }
+.window-waves-zone[data-zone="top"] { left: 2%; top: 3%; width: 96%; height: 29%; }
+.window-waves-zone[data-zone="left"] { left: 2%; top: 35%; width: 46%; height: 62%; }
+.window-waves-zone[data-zone="right"] { left: 52%; top: 35%; width: 46%; height: 62%; }
+.window-waves-pads { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
+.window-waves-pads[hidden] { display: none; }
+.window-waves-pad { flex: 1; max-width: 130px; padding: 12px 6px; font: inherit; font-weight: 800; color: var(--ink); background: var(--field); border: 2px solid var(--line); border-radius: var(--radius); touch-action: none; user-select: none; }
+.window-waves-pad[data-on="1"] { color: var(--night); background: var(--gold); border-color: var(--gold); }

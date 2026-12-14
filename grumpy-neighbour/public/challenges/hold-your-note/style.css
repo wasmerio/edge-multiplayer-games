@@ -1,0 +1,5 @@
+/* Hold Your Note: the note pads that stand in for a microphone. */
+.hyn-pads { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+.hyn-pads[hidden] { display: none; }
+.hyn-pad { min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--plate); color: var(--ink); font: inherit; touch-action: manipulation; }
+.hyn-pad.on { background: var(--gold); color: var(--night); }

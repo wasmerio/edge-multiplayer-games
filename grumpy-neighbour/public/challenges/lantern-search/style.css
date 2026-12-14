@@ -1,0 +1,52 @@
+/* Lantern Search: the pad that moves this player's lantern. */
+.lantern-search-pad {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 220 / 100;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--night);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lantern-search-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  pointer-events: none;
+}
+.lantern-search-pad[data-lit="1"] .lantern-search-label { display: none; }
+.lantern-search-light {
+  position: absolute;
+  display: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 210, 122, 0.6) 0, rgba(255, 210, 122, 0.22) 45%, rgba(255, 210, 122, 0) 70%);
+  pointer-events: none;
+}
+.lantern-search-pad[data-lit="1"] .lantern-search-light { display: block; }
+.lantern-search-item {
+  position: absolute;
+  width: 14px;
+  height: 16px;
+  border-radius: 7px 7px 4px 4px;
+  transform: translate(-50%, -50%);
+  background: #e84a5f;
+  opacity: 0;
+  pointer-events: none;
+}
+.lantern-search-item[data-state="seen"] { opacity: 1; }
+.lantern-search-item[data-state="found"] { opacity: 1; background: var(--gold); }
+.lantern-search-item[data-state="coal"],
+.lantern-search-item[data-state="burnt"] { opacity: 1; border-radius: 50%; height: 14px; background: #1c1f33; border: 2px solid var(--muted); }

@@ -1,0 +1,59 @@
+/* Wrong Label: the row of mittens to tap. */
+.wrong-label-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 4px 4px 14px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.wrong-label-mitten {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 38px;
+  max-width: 54px;
+  height: 64px;
+  padding: 0;
+  border: 3px solid rgba(8, 12, 28, 0.75);
+  border-radius: 48% 48% 22% 22% / 42% 42% 16% 16%;
+  background: var(--mitten);
+  color: rgba(8, 12, 28, 0.8);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 80ms;
+}
+
+/* The thumb. */
+.wrong-label-mitten::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 24px;
+  width: 16px;
+  height: 24px;
+  border: 3px solid rgba(8, 12, 28, 0.75);
+  border-right: 0;
+  border-radius: 60% 0 0 60%;
+  background: var(--mitten);
+}
+
+/* The cuff. */
+.wrong-label-mitten::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  height: 14px;
+  border: 3px solid rgba(8, 12, 28, 0.75);
+  border-radius: 6px;
+  background: var(--plate, rgba(255, 255, 255, 0.35));
+  opacity: 0.9;
+}
+
+.wrong-label-mitten:disabled { cursor: default; }
+.wrong-label-mitten[data-state="picked"] { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--gold), 0 0 14px var(--gold); }
+.wrong-label-mitten[data-state="wrong"] { transform: translateY(-6px); box-shadow: 0 0 0 3px #ff8a5c; }

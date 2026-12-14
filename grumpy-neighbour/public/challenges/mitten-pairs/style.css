@@ -1,0 +1,6 @@
+/* Mitten Pairs: the mittens to tap, laid out like the washing line on the board. */
+.mitten-pairs-grid { display: grid; grid-template-columns: repeat(var(--mitten-pairs-cols, 6), minmax(0, 1fr)); gap: 0.3rem; padding: 0.4rem; background: var(--plate); border-radius: var(--radius); }
+.mitten-pairs-btn { min-height: 2.5rem; padding: 0; font-size: 1.35rem; font-weight: 900; line-height: 1; color: var(--muted); background: var(--field); border: 2px solid var(--line); cursor: default; }
+.mitten-pairs-btn[data-live="1"] { border-color: var(--gold); color: var(--ink); cursor: pointer; }
+.mitten-pairs-btn[data-state="open"] { background: var(--night); border-color: var(--ink); }
+.mitten-pairs-btn[data-state="kept"] { background: var(--night); border-color: var(--pine); }

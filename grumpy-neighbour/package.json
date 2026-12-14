@@ -1,0 +1,17 @@
+{
+  "name": "grumpy-neighbour",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Walk the street as a team and cheer up every grumpy neighbour, one silly challenge at a time.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.20.1"
+  }
+}

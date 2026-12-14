@@ -1,0 +1,4 @@
+/* One Step Behind: the four arrow pads of a touch screen. */
+.one-step-behind-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
+.one-step-behind-pad { font: inherit; font-size: 1.4rem; font-weight: 800; padding: 0.5rem 0; color: var(--ink); background: var(--field); border: 2px solid var(--line); border-radius: var(--radius); touch-action: manipulation; }
+.one-step-behind-pad:active { border-color: var(--gold); color: var(--gold); }

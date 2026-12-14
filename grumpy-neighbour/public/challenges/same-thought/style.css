@@ -1,0 +1,14 @@
+/* Same Thought: the pictures to pick from, face down while the cast thinks. */
+.same-thought-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+.same-thought-grid[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.same-thought-opt { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.05rem; min-height: 4.4rem; padding: 0.3rem 0.2rem; background: var(--plate); border: 2px solid var(--line); line-height: 1.15; }
+.same-thought-icon { font-size: 1.8rem; line-height: 1.1; }
+.same-thought-word { font-size: 0.85rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.same-thought-key { position: absolute; top: 0.25rem; left: 0.4rem; font-size: 0.7rem; font-weight: 700; line-height: 1; color: var(--muted); }
+.same-thought-who { display: flex; justify-content: center; gap: 0.15rem; min-height: 0.55rem; }
+.same-thought-who i { width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid var(--night); }
+.same-thought-grid[data-face="down"] .same-thought-opt > * { visibility: hidden; }
+.same-thought-grid[data-face="down"] .same-thought-opt::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; color: var(--muted); }
+.same-thought-opt[data-state="mine"] { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 201, 77, 0.5); }
+.same-thought-opt[data-state="top"] { border-color: var(--pine); background: rgba(79, 209, 181, 0.25); }
+.same-thought-opt[data-state="miss"] { border-color: #ff8a5c; }

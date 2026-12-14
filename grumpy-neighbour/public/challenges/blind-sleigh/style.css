@@ -1,0 +1,8 @@
+/* Blind Sleigh: the touch steering buttons. */
+.sleigh-pad { display: flex; gap: 12px; margin-top: 10px; }
+.sleigh-btn {
+  flex: 1; min-height: 64px; border: 2px solid var(--gold); border-radius: var(--radius);
+  background: var(--plate); color: var(--ink); font: inherit; font-weight: 700; font-size: 1.2rem;
+  touch-action: manipulation;
+}
+.sleigh-btn:active { background: var(--gold); color: var(--night); }

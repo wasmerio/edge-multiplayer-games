@@ -915,8 +915,9 @@ every layer when a round starts, and then calls `onRound`.
 
 **Raw canvas.** `surface.canvas(layer).getContext("2d")` returns the context
 the surface draws with. Its transform already maps arena units to backing
-pixels. Call `save()` and `restore()` around your own state, and never reset
-the transform.
+pixels. Call `save()` and `restore()` around your own state. Reset the
+transform only between a `save()` and its `restore()`, as a game that draws in
+its own units does ("A board that fills the window").
 
 ## Arena and screen
 
@@ -969,6 +970,25 @@ the ratio is the device's, capped at 2. Drawing coordinates stay in arena
 units, so text and edges are crisp on a high-density screen with no work from
 the game. `pixelRatio: 1` in `startGame` turns it off for a game that fills
 large areas every frame on slow phones.
+
+**A board that fills the window.** The arena is one size for a match, set from
+the host's `arena(players)`. A game whose simulation does not depend on the
+board's size can instead fit the board to each player's window from `draw`:
+`surface.setArena({ w, h })` resizes the canvases, and the engine calls it
+itself only when a lobby message arrives. `grumpy-neighbour/public/kit/stage.js`
+does this: it sets the arena to the window in device pixels with
+`pixelRatio: 1`, scales every layer's context to its own units for the frame,
+and calls `setArena` again only when the window changes. Three things to know:
+
+- `setArena` writes `width` and `aspect-ratio` inline on the arena element, and
+  the engine's stylesheet gives it `position: relative`. To lay the arena over
+  a full-window parent, override them:
+  `.stage .arena { position: absolute; inset: 0; width: auto !important; aspect-ratio: auto !important; }`.
+- A canvas transform does not scale a shadow, so `glow.blur` is in arena units
+  whatever scale the game draws at; multiply it by the same scale.
+- `surface.clear(layer)` clears the arena rectangle in the current transform.
+  Under a transform of your own, clear in device pixels through
+  `surface.canvas(layer).getContext("2d")`.
 
 ## Page slots
 
@@ -1059,6 +1079,25 @@ Behaviour:
 - A control an element cannot express (a tap on the board, mouse look) calls
   `ctx.intent(field, value)` from `draw`, or `startGame(...).intent(field, value)`
   from a listener the page adds itself.
+- A field's value is its keys and gamepad (together at most one unit) plus
+  one added value. Touch buttons, sticks and `ctx.intent` share that one added
+  value per field: a `ctx.intent(field, 0)` in every frame cancels a held touch
+  button, so write it only when your own value changes.
+- A press shorter than a tick can miss the host: the engine sends the release
+  the moment the key or the touch button goes up. A game that counts taps
+  writes the added value itself when the press starts and takes it back a
+  tick or more later, and writes it again in a `pointerup` listener of its
+  own on `window`, because the engine has zeroed the shared value at the
+  button's own `pointerup` by then. Raising it in the frame after the release
+  is too late: the wire then carries 1, 0, 1, 0, and a tap counts twice.
+- A key and a touch button held at once add up to 2. A range field
+  (`{ min: 0, max: 1 }`) clamps that to 1; a list field (`{ values: [0, 1] }`)
+  does not hold 2 and falls back to its neutral value, so the press is lost.
+  Declare a button that has both a key and a touch control as a range.
+- The host applies the latest intent of each player once per tick. A press
+  that begins and ends inside one tick (33 ms at 30 Hz) is never seen; a
+  guest's quick tap can arrive that way after network jitter. A game whose
+  taps matter carries a short press on for about 100 ms.
 
 ### Scoreboard
 
@@ -1413,6 +1452,14 @@ const left = Math.max(0, snap.t - ctx.tickFraction()) / snap.tMax;
 surface.arc("actors", { x, y, r: 40, from: -Math.PI / 2, to: -Math.PI / 2 + Math.PI * 2 * left, colour: GOLD, width: 6 });
 ```
 
+**A camera that follows an actor.** On the host a position changes once per
+tick and the same snapshot is drawn about twice, so a camera that eases every
+frame makes the actor it follows jump forward and slide back on alternate
+frames. Keep the previous tick's positions and draw
+`previous + (current - previous) * ctx.tickFraction()` on the host; a guest's
+interpolated fields are already blended every frame. Feed the camera the same
+drawn position, and show a step longer than a walk can make at once.
+
 **Mark the local player.** Every frame, by shape and not only by colour: a
 ring, an arrow above, a thicker outline. Other players get their name.
 
@@ -1549,6 +1596,10 @@ PNG files.
 | `--seed <n>` | 1 | Seed of the random players |
 | `--no-late` | — | No late spectator |
 | `--online` | — | Do not deny other origins |
+| `--query <text>` | — | Extra query parameters for every page, for a game's own test mode: `--query "lab=doorbell&fake=1"` |
+| `--fake-media` | — | Every page gets the browser's fake microphone (a test tone) and camera (a moving test picture), with permission granted: for a game that calls `getUserMedia` |
+| `--full-page` | — | Screenshots show the whole page, not only what fits the screen: for a page that scrolls |
+| `--desktop <WxH>` | `1280x800` | The size of the desktop pages, for a game whose board fills its window: `--desktop 1600x900` |
 | `--port <n>`, `--json <file>` | a free port, — | The server's port; a copy of the summary |
 
 | File | Shows |
@@ -1723,7 +1774,7 @@ The shared asset set holds no fonts.
 | `params` | Every tunable: `ENGINE_VERSION`, `MAX_PLAYERS_PER_ROOM`, `SNAPSHOT_BUDGET_BYTES`, … |
 | `ENGINE` | The version string |
 | `SOUND_NAMES`, `loadAssets(url, names)`, `manifestUrl`, `manifestUrlFor`, `auditLedger` | Shared asset set |
-| `hostGame`, `joinGame`, `fixedTick`, `createBuffer`, `createSurface`, `createStage`, `inputSource`, `mountUi`, `labelsWith`, `createMixer`, `createWebAudio`, `createCollector`, `meterTransport`, `sparkline`, `workerTimers`, `connectSignal`, `createStar`, `ICE` | The parts `startGame` is assembled from. A game does not call them; conformance fails a game that runs its own loop or network |
+| `hostGame`, `joinGame`, `fixedTick`, `createBuffer`, `createSurface`, `createStage`, `inputSource`, `mountUi`, `labelsWith`, `createMixer`, `createWebAudio`, `createCollector`, `meterTransport`, `sparkline`, `workerTimers`, `connectSignal`, `createStar`, `ICE` | The parts `startGame` is assembled from. A game does not call them, with one exception: `createSurface` for a second, static surface outside the arena, such as a painted scene behind the lobby. Conformance fails a game that runs its own loop or network |
 
 Each module is also importable on its own from the same version directory.
 Tests import from the checkout: `../../engine/sim.js`, `schema.js`, `rng.js`,

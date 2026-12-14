@@ -1,0 +1,8 @@
+/* Read It Out: the card as a row of letter boxes. */
+.read-it-out-card { margin: 0 0 6px; text-align: center; font: 800 1.7rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--ink); }
+.read-it-out-ch { display: inline-block; min-width: 1em; margin: 0 2px; border-bottom: 3px solid var(--line); text-transform: uppercase; }
+.read-it-out-ch[data-state="done"] { color: var(--gold); border-color: var(--gold); }
+.read-it-out-ch[data-state="hint"] { color: var(--muted); }
+.read-it-out-ch[data-state="gap"] { border-color: transparent; }
+.read-it-out-ch[data-next="1"] { border-color: var(--ink); }
+.read-it-out-card[data-wrong="1"] .read-it-out-ch { border-color: #ff8a5c; }

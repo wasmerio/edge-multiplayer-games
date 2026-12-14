@@ -306,7 +306,9 @@ This publishes `engine/` to `public/engine/<version>/`, copies the
 engine's server modules into `<slug>/engine/`, installs `ws` if needed,
 and serves the game with the pinned import redirected to this checkout.
 Open `http://localhost:8765/?create=1` in one tab and the invite link in
-a second. Loopback ICE works without STUN. Stop it with Ctrl+C, or with a
+a second. Add `--https` to serve it on the next port with a self-signed
+certificate as well: a phone on the same network gets a microphone and a
+camera only on https. Loopback ICE works without STUN. Stop it with Ctrl+C, or with a
 kill of that `node scripts/dev.mjs` process: it passes the signal on to the
 server, so the port is free again. `play.mjs`, conformance and the soak run
 start and stop their own server; they do not need this one.

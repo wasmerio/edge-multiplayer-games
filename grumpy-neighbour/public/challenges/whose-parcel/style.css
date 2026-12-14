@@ -1,0 +1,13 @@
+/* Whose Parcel: three tappable doors, each with a sample parcel. */
+.parcel-doors { display: flex; gap: 10px; justify-content: center; margin: 6px 0; }
+.parcel-door { appearance: none; display: grid; justify-items: center; gap: 4px; padding: 8px 10px; min-width: 76px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--plate); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.parcel-door:disabled { cursor: default; opacity: 0.7; }
+.parcel-door[data-pick="1"] { border-color: var(--pine); }
+.parcel-door[data-pick="2"] { border-color: #ff8a5c; }
+.parcel-box { position: relative; width: 44px; height: 44px; background: var(--c); border-radius: 4px; overflow: hidden; }
+.parcel-box[data-shape="1"] { border-radius: 50%; }
+.parcel-box[data-shape="2"] { height: 30px; margin: 7px 0; border-radius: 4px; width: 54px; }
+.parcel-box::before, .parcel-box::after { content: ""; position: absolute; background: #fff4; display: none; }
+.parcel-box[data-ribbon="1"]::before { display: block; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #ffd166; }
+.parcel-box[data-ribbon="2"]::before { display: block; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #ffd166; }
+.parcel-box[data-ribbon="2"]::after { display: block; top: 50%; left: 0; right: 0; height: 8px; margin-top: -4px; background: #ffd166; }

@@ -1,0 +1,9 @@
+/* Neighbour Says: the pads that stand in for a microphone or a camera that is off. */
+.neighbour-says-pads { display: flex; gap: 8px; justify-content: center; }
+.neighbour-says-pad {
+  font: inherit; font-weight: 800; padding: 10px 18px; border-radius: var(--radius);
+  border: 2px solid var(--line); background: var(--plate); color: var(--ink);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.neighbour-says-pad[hidden] { display: none; }
+.neighbour-says-pad[data-held="1"] { background: var(--gold); border-color: var(--gold); color: var(--night); }

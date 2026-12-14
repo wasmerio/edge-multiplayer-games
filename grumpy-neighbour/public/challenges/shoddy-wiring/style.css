@@ -1,0 +1,5 @@
+/* Shoddy Wiring: the bulbs a performer taps. */
+.shoddy-wiring-bulbs { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 3rem)); gap: 0.4rem; justify-content: center; padding: 0.5rem; background: var(--plate); border-radius: var(--radius, 14px); pointer-events: auto; }
+.shoddy-wiring-bulb { aspect-ratio: 1; min-width: 0; padding: 0; border: 3px solid var(--bulb, var(--gold)); border-radius: 50%; background: var(--night); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.shoddy-wiring-bulb[data-lit="1"] { background: var(--bulb, var(--gold)); color: var(--night); box-shadow: 0 0 0.9rem var(--bulb, var(--gold)); }
+.shoddy-wiring-bulb:active { transform: scale(0.9); }

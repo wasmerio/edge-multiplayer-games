@@ -1,0 +1,386 @@
+/* Grumpy Neighbour: a snowy street at night, lit from the windows. The street fills the window,
+   on the title screen as in the game. One type family, set heavy and tight for anything that shouts.
+   System font stacks only: the page loads nothing from another origin. */
+:root {
+  --night: #0b1226; --sheet: #121b38; --field: #0c142c; --line: rgba(244, 241, 232, 0.14);
+  --ink: #f4f1e8; --muted: #a9b4d0; --cranberry: #e84a5f; --pine: #4fd1b5; --gold: #ffc94d; --warm: #ffd27a; --grumpy: #8a93a8; --alarm: #ff8a5c;
+  --raised: #1d2a52; --panel: #151f3d;
+  --font: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Ubuntu, "Noto Sans", system-ui, sans-serif;
+  --display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", Ubuntu, "Noto Sans Display", "Noto Sans", system-ui, sans-serif;
+  --radius: 12px;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+/* Words grow with the scene on a large screen: one rem is ten street units, never under 16 px. */
+html { font-size: clamp(16px, min(1.25vw, 2vh), 30px); }
+body { margin: 0; min-height: 100dvh; background: var(--night); color: var(--ink); font: 1rem/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+input, select, button {
+  font: inherit; color: var(--ink); background: var(--field); border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 0.55rem 0.9rem; min-height: 2.875rem; max-width: 100%;
+}
+input::placeholder { color: rgba(169, 180, 208, 0.6); }
+select { appearance: none; padding-right: 2.2rem; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 1.15rem) 55%, calc(100% - 0.8rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; text-overflow: ellipsis; }
+button { cursor: pointer; font-weight: 700; transition: transform 80ms, background-color 120ms, border-color 120ms; }
+button:hover:not(:disabled) { border-color: rgba(244, 241, 232, 0.5); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: default; }
+:is(input, select, button, a):focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+button.primary { background: var(--cranberry); border-color: var(--cranberry); color: #fff; }
+button.primary:hover:not(:disabled) { background: #f05d70; border-color: #f05d70; }
+button.quiet { min-height: 2.125rem; padding: 0.15rem 0.8rem; font-size: 0.85rem; font-weight: 600; background: transparent; }
+button.wide { width: 100%; min-height: 3.25rem; font-size: 1.05rem; }
+
+.top { position: fixed; z-index: 2; top: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; padding: 0.6rem 1rem 0; pointer-events: none; }
+.top h1 { grid-column: 1; grid-row: 1; margin: 0; font: 800 1.15rem/1.1 var(--display); letter-spacing: -0.02em; color: var(--ink); text-shadow: 0 1px 6px var(--night); }
+.chips { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 0.7rem; pointer-events: auto; }
+.chips button { background: rgba(11, 18, 38, 0.6); }
+.status { grid-column: 1 / -1; grid-row: 2; justify-self: start; color: var(--muted); font-size: 0.72rem; text-shadow: 0 1px 6px var(--night); }
+.status::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; border-radius: 50%; background: var(--muted); vertical-align: 0.08em; }
+/* A working connection needs no words. */
+.status[data-state="ok"] { display: none; }
+.status[data-state="error"] { pointer-events: auto; margin-top: 0.3rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--alarm); color: var(--night); font-size: 0.9rem; font-weight: 700; text-shadow: none; }
+.status[data-state="error"]::before { background: var(--night); }
+/* On the title screen the sheet says it in words. */
+body:has(.lobby:not([hidden])) .status[data-state="error"] { display: none; }
+.home { color: var(--muted); font-size: 0.85rem; text-shadow: 0 1px 6px var(--night); }
+.home:hover { color: var(--ink); }
+/* On the title screen the wordmark is the title; the header keeps it for assistive technology only. */
+body:has(.lobby:not([hidden])) .top h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The title screen. */
+.lobby { position: relative; min-height: 100dvh; display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding: 4.5rem clamp(1.2rem, 6vw, 6rem) 2rem; --u: 1px; --top: 0px; }
+.backdrop { position: fixed; inset: 0; z-index: -2; width: auto !important; aspect-ratio: auto !important; background: var(--night); }
+.backdrop canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.snow { position: fixed; inset: -200px 0 0; z-index: -1; pointer-events: none; opacity: 0.8;
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(2.5px 2.5px at 110px 140px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 160px 60px, #fff 50%, transparent 51%), radial-gradient(3px 3px at 70px 180px, rgba(255, 255, 255, 0.8) 50%, transparent 51%);
+  background-size: 200px 200px; animation: snow 9s linear infinite;
+}
+@keyframes snow { to { transform: translate3d(30px, 200px, 0); } }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } button, .do { transition: none; } }
+.hero { display: grid; gap: 0.9rem; max-width: 27rem; }
+.wordmark { margin: 0; font: 800 clamp(3rem, 7.2vw, 5.6rem)/0.98 var(--display); letter-spacing: -0.045em; color: var(--ink); text-shadow: 0 4px 30px rgba(11, 18, 38, 0.7); }
+.pitch { margin: 0; max-width: 24rem; font-size: 1.12rem; line-height: 1.45; color: var(--ink); text-shadow: 0 1px 10px var(--night); }
+.pitch .tall { display: none; }
+.sheet { width: min(25rem, 100%); display: grid; gap: 1rem; padding: 1.3rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 60px rgba(4, 8, 22, 0.55); }
+.entry, .room, .hosting { display: grid; gap: 0.8rem; }
+.field { display: grid; gap: 0.3rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); min-width: 0; }
+.field input, .field select { width: 100%; font-size: 1rem; font-weight: 500; }
+.joining { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.code { text-transform: uppercase; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+/* Once in a room the sheet is about the room. */
+.sheet:has(.room:not([hidden])) .entry { display: none; }
+.room-code { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.room-code strong { font: 800 2.4rem/1 var(--display); letter-spacing: 0.12em; color: var(--ink); }
+.invite { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem; padding: 0.3rem 0.3rem 0.3rem 0.9rem; background: var(--field); border: 1.5px solid var(--line); border-radius: var(--radius); }
+.invite a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+.invite button { background: var(--raised); border-color: transparent; }
+.peers { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.peers li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem 0.3rem 0.65rem; border-radius: 999px; background: var(--raised); font-size: 0.92rem; font-weight: 600; }
+.peers li::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pine); }
+.peers li[data-channel="connecting"]::before, .peers li[data-channel="new"]::before { background: var(--gold); }
+.peers li[data-channel="failed"]::before, .peers li[data-channel="closed"]::before, .peers li[data-channel="disconnected"]::before { background: var(--alarm); }
+.peers li.you { outline: 1.5px solid var(--ink); }
+.wait { margin: 0; padding: 0.8rem; border-radius: var(--radius); background: var(--field); text-align: center; color: var(--muted); }
+.fine { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+.refused { margin: 0; padding: 0.6rem 0.8rem; border-radius: var(--radius); background: var(--alarm); color: var(--night); font-size: 0.92rem; font-weight: 700; }
+.lab-note { margin: 0; padding: 0.4rem 0.7rem; border: 1px dashed var(--gold); border-radius: var(--radius); color: var(--gold); font-size: 0.85rem; }
+/* An upright screen: the wordmark in the sky, the street across the screen, the sheet on the snow. */
+@media (max-aspect-ratio: 5/4) {
+  .top { padding: 0.4rem 0.7rem 0; }
+  .lobby { align-content: start; justify-items: center; gap: 0; padding: 3.4rem 0.9rem 0.9rem; }
+  .hero { justify-self: start; max-width: none; }
+  .wordmark { font-size: clamp(2.5rem, 13vw, 3.6rem); }
+  .hero { gap: 0.5rem; }
+  .pitch { font-size: 0.98rem; line-height: 1.3; }
+  .pitch .wide { display: none; }
+  .pitch .tall { display: inline; }
+  .sheet { margin-top: calc(410 * var(--u) - 10px); }
+}
+/* A short upright phone: the title on one line and a smaller sheet, so both ways in are on the first screen. */
+@media (max-aspect-ratio: 5/4) and (max-height: 700px) {
+  .lobby { padding-top: 3rem; }
+  .wordmark { font-size: clamp(1.8rem, 9.4vw, 2.4rem); }
+  .wordmark br, .fine { display: none; }
+  .pitch { font-size: 0.92rem; }
+  .sheet { margin-top: calc(395 * var(--u) - 10px); gap: 0.6rem; padding: 0.8rem; border-radius: 18px; }
+  .entry, .room, .hosting { gap: 0.55rem; }
+  .lobby :is(input, select, button) { min-height: 2.6rem; padding-block: 0.3rem; }
+  .joining { padding-top: 0.55rem; }
+}
+/* A low window, such as a phone on its side: the title on one line, the sheet a size smaller. */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .lobby { align-content: start; gap: 0.5rem; padding: 0.7rem 1.2rem 0.8rem; }
+  .wordmark { font-size: 1.9rem; line-height: 1.1; }
+  .wordmark br, .pitch, .fine { display: none; }
+  .sheet { width: 19rem; gap: 0.6rem; padding: 0.8rem; border-radius: 16px; }
+  .entry, .room, .hosting { gap: 0.55rem; }
+  .lobby :is(input, select, button) { min-height: 2.4rem; padding-block: 0.3rem; }
+  .joining { padding-top: 0.55rem; }
+  .room-code strong { font-size: 1.8rem; }
+}
+
+/* The game: the street fills the window, and everything else lies on it. */
+.game { position: fixed; inset: 0; background: var(--night); }
+.stage { position: absolute; inset: 0; overflow: hidden; --u: 1px; --top: 0px; --plate: rgba(11, 18, 38, 0.84); --scores-room: 8.2; }
+.stage .arena { position: absolute; inset: 0; width: auto !important; aspect-ratio: auto !important; background: var(--night); }
+.stage > :not(.arena) { z-index: 1; }
+.banner {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: start center; pointer-events: none; padding: calc(var(--top) + 26 * var(--u)) max(1rem, var(--left, 1rem)) 0; text-align: center;
+  font: 800 clamp(1.5rem, 5vw, 3rem)/1.05 var(--display); letter-spacing: -0.03em; color: var(--gold); text-shadow: 0 2px 12px var(--night), 0 0 3px var(--night);
+}
+/* In the game the header floats in the top corners. */
+body:has(.game:not([hidden])) { overflow: hidden; }
+body:has(.game:not([hidden])) .top { padding: 0.5rem 0.9rem 0; }
+/* A connection in trouble is said at the top of the street. */
+body:has(.game:not([hidden])) .status { justify-self: center; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(11, 18, 38, 0.84); font-size: 0.85rem; }
+.stage .engine-overlay { top: auto; bottom: 8px; }
+
+/* Top left: where we are. Top right: who is here. */
+/* Both keep to the room beside the challenge's board. */
+.street { position: absolute; top: 3.5rem; left: 0.9rem; max-width: calc(var(--left, 20rem) - 1.8rem); display: grid; gap: 0.3rem; justify-items: start; text-shadow: 0 1px 6px var(--night); }
+.where { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 0.95rem/1.2 var(--font); color: var(--ink); }
+.hood { color: var(--muted); }
+.pips { display: flex; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.pip { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(244, 241, 232, 0.45); background: var(--plate); color: var(--muted); font-size: 0.78rem; font-weight: 700; text-shadow: none; }
+.pip[data-now] { border-color: var(--ink); color: var(--ink); }
+.pip[data-mood="1"] { background: var(--grumpy); border-color: var(--grumpy); color: var(--night); border-radius: 6px; }
+.pip[data-mood="2"] { background: var(--warm); border-color: var(--warm); color: var(--night); }
+.pip[data-mood="3"] { background: var(--gold); border-color: #fff; color: var(--night); box-shadow: 0 0 10px var(--gold); }
+
+.scores { position: absolute; top: 3rem; right: 0.8rem; width: clamp(calc((var(--scores-room) - 1.2) * 1rem), calc(var(--right, 12rem) - 1.2rem), 10.5rem); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+.scores li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; padding: 0.2rem 0.6rem; border: 1.5px solid transparent; background: var(--plate); border-radius: 12px; font-size: 0.9rem; }
+.scores .swatch { flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; }
+.scores .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scores .score { font: 800 1rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.scores .score::after { content: " ♥"; color: var(--cranberry); font-size: 0.8em; }
+.scores .note { order: 3; flex-basis: 100%; min-width: 0; padding-left: 1.2em; color: var(--muted); font-size: 0.68rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scores .note:empty { display: none; }
+.scores li.you { border-color: var(--ink); }
+.scores li.you .name { font-weight: 700; }
+.scores li.you .name::before { content: "▸ "; }
+.scores li.dead { opacity: 0.45; }
+.scores li[data-state="cast"] { border-color: var(--gold); }
+.scores li[data-state="cast"] .note { color: var(--gold); }
+.scores li[data-state="rest"] .name { opacity: 0.7; }
+/* Where they do not fit beside the board, both lie as a strip in the sky: the page tells the view how much sky that takes. */
+.stage[data-strip] .street { top: 3.2rem; left: 0.6rem; right: 0.6rem; max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.stage[data-strip] .hood { display: none; }
+.stage[data-strip] .where { font-size: 0.85rem; min-width: 0; }
+.stage[data-strip] .pips { flex: none; }
+.stage[data-strip] .pip { width: 1.35rem; height: 1.35rem; font-size: 0.7rem; }
+.stage[data-strip] .scores { top: 5.1rem; left: 0.6rem; right: 0.6rem; width: auto; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.2rem; }
+.stage[data-strip] .scores li { padding: 0.05rem 0.35rem; gap: 0 0.25rem; font-size: 0.78rem; flex-wrap: nowrap; border-radius: 10px; }
+.stage[data-strip] .scores .score { font-size: 0.85rem; }
+.stage[data-strip] .scores .score::after { content: none; }
+.stage[data-strip] .scores li.you .name::before { content: "▸"; }
+.stage[data-strip] .scores .note { display: none; }
+.stage[data-strip] .banner { padding-inline: 1rem; }
+
+/* The prompt: the one thing to do now, as a caption on the snow at the foot of the screen. */
+.under { display: contents; }
+.prompt {
+  position: absolute; left: 50%; bottom: max(0.5rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(44rem, calc(100% - 1.2rem));
+  display: grid; justify-items: center; gap: 0.15rem; padding: 0.55rem 1.4rem 0.6rem; background: var(--plate); border: 2px solid rgba(244, 241, 232, 0.16); border-radius: 22px; box-shadow: 0 6px 24px rgba(8, 12, 28, 0.35);
+}
+.prompt:has(.do[data-tone="go"]) { border-color: var(--gold); }
+.mode { margin: -1.35rem 0 0.1rem; padding: 0.12rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+.mode[data-mode="practice"] { color: var(--night); background: #4fd1b5; }
+.mode[data-mode="real"] { color: var(--night); background: var(--gold); }
+.do { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.6rem; text-align: center; font: 800 clamp(1.15rem, 2.6vw, 1.7rem)/1.15 var(--display); letter-spacing: -0.02em; transition: transform 80ms; }
+.do[data-tone="go"] .say { color: var(--gold); }
+.do[data-now="1"] { transform: scale(1.08); }
+.do[data-now="1"] .cap { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+.cap { display: inline-block; padding: 0.1em 0.55em; background: var(--ink); color: var(--night); border-radius: 7px; border-bottom: 3px solid #b9b5a8; font: 800 0.72em/1.5 var(--font); letter-spacing: 0.03em; white-space: nowrap; }
+.cap.round { background: var(--cranberry); color: #fff; border: 2px solid var(--gold); border-radius: 999px; }
+.hud { margin: 0; text-align: center; color: var(--muted); font-size: 0.92rem; line-height: 1.3; }
+.hud:empty { display: none; }
+.prompt:has(.do[data-read="1"]) .hud { color: var(--ink); }
+.next { margin-top: 0.3rem; }
+
+/* The panel: the show's cards and a challenge's own words. */
+.panel { position: absolute; display: grid; gap: 0.4rem; align-content: start; }
+.panel:empty { display: none; }
+/* On a wide screen each card has its place on the scene. */
+@media not all and (max-aspect-ratio: 5/4) {
+/* What the neighbour says, and a challenge's own words, hang to the left of the house. */
+.panel[data-view="knock"], .panel[data-view="pick"], .panel[data-view="challenge"] {
+  top: calc(var(--top) + 150 * var(--u)); right: calc(50% + 142 * var(--u)); width: min(21rem, calc(50% - 142 * var(--u) - 1rem));
+}
+.panel[data-view="knock"] .card, .panel[data-view="pick"] .card { position: relative; border-radius: 18px; }
+.panel[data-view="knock"] .card::after, .panel[data-view="pick"] .card::after {
+  content: ""; position: absolute; right: -15px; top: calc(56 * var(--u)); border: 9px solid transparent; border-left: 15px solid var(--plate); border-right: 0;
+}
+/* What a challenge is about, before its first try: in the middle, where nobody misses it. */
+.panel[data-view="challenge"]:has(.card[data-tone="practice"]), .panel[data-view="done"] {
+  top: calc(var(--top) + 140 * var(--u)); left: 50%; right: auto; transform: translateX(-50%); width: min(32rem, calc(100% - 1.6rem));
+}
+.panel[data-view="done"] { top: calc(var(--top) + 96 * var(--u)); text-align: center; }
+.panel[data-view="challenge"]:has(.card[data-tone="practice"]) .card { padding: 0.9rem 1.2rem; text-align: center; box-shadow: 0 10px 40px rgba(8, 12, 28, 0.5); }
+.panel[data-view="challenge"]:has(.card[data-tone="practice"]) .title { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.panel[data-view="challenge"]:has(.card[data-tone="practice"]) .line { font-size: 1.08rem; color: var(--ink); }
+.panel[data-view="meet"] { top: 50%; left: 50%; transform: translate(-50%, -52%); width: min(29rem, calc(100% - 1.6rem)); max-height: calc(100% - 4rem); overflow-y: auto; overscroll-behavior: contain; border-radius: 22px; }
+}
+.panel[data-view="gallery"] { left: 0.8rem; right: 0.8rem; bottom: 6rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.card { padding: 0.6rem 0.9rem; background: var(--plate); border: 1px solid rgba(244, 241, 232, 0.16); border-left: 6px solid var(--line); border-radius: var(--radius); }
+.challenge > .line { padding: 0.25rem 0.7rem; background: var(--plate); border-radius: 10px; }
+.challenge > .line:empty { display: none; }
+.challenge > .wish { padding: 0.4rem 0.7rem; background: var(--plate); border-radius: 14px; }
+.card button { margin-top: 0.45rem; }
+.card .kicker { margin: 0; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.card .title { margin: 0.1rem 0; font: 800 1.3rem/1.2 var(--display); letter-spacing: -0.02em; }
+.card .line, .panel > .line, .challenge > .line { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.card[data-tone="hint"] { border-left-color: var(--pine); }
+.card[data-tone="pick"], .card[data-tone="brief"] { border-left-color: var(--gold); }
+.card[data-tone="grumpy"] { border-left-color: var(--grumpy); }
+.card[data-tone="grumpy"] .title { color: var(--grumpy); }
+.card[data-tone="happy"] { border-left-color: var(--warm); }
+.card[data-tone="happy"] .title { color: var(--warm); }
+.card[data-tone="delighted"] { border-color: var(--gold); border-left-color: var(--gold); box-shadow: 0 0 18px rgba(255, 201, 77, 0.35); }
+.card[data-tone="delighted"] .title, .card[data-tone="recap"] .title { color: var(--gold); }
+.card[data-tone="recap"] { border-left-color: var(--cranberry); }
+.challenge, .challenge-wrap { display: grid; gap: 0.3rem; }
+.card[data-tone="practice"] { border-left-color: var(--pine); border-style: dashed; border-left-style: solid; }
+.mode[data-mode="practice"] { color: var(--night); background: #4fd1b5; }
+.mode[data-mode="real"] { color: var(--night); background: var(--gold); }
+/* The meeting: one step at a time, on the same sheet as the title screen. */
+.meet { --pad: 1.4rem; display: grid; gap: 1.1rem; padding: var(--pad); background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 60px rgba(4, 8, 22, 0.55); }
+.meet-dots { display: flex; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.meet-dots li { width: 1.8rem; height: 0.28rem; border-radius: 999px; background: var(--line); }
+.meet-dots li[data-state="done"] { background: rgba(244, 241, 232, 0.55); }
+.meet-dots li[data-state="now"] { background: var(--gold); }
+.meet-step { display: grid; gap: 0.9rem; }
+.meet-title { margin: 0; font: 800 1.8rem/1.05 var(--display); letter-spacing: -0.03em; }
+.meet-why { margin: 0; color: var(--muted); }
+.meet-beats { margin: 0; padding: 0; list-style: none; counter-reset: beat; display: grid; gap: 0.6rem; }
+.meet-beats li { counter-increment: beat; position: relative; padding-left: 2rem; color: var(--muted); }
+.meet-beats li::before { content: counter(beat); position: absolute; left: 0; top: 0.05em; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--night); font: 800 0.8rem/1 var(--display); }
+.meet-beats b { color: var(--ink); }
+.meet-keys { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; line-height: 2; }
+.meet-keys .cap { font-size: 0.8rem; margin: 0 0.15rem; }
+.meet-foot { position: sticky; bottom: 0; display: grid; gap: 0.6rem; margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 0.7rem var(--pad) var(--pad); background: var(--sheet); border-radius: 0 0 22px 22px; }
+.meet-nav { display: flex; align-items: center; gap: 0.6rem; }
+.meet-nav button { min-height: 3rem; padding: 0.5rem 1.6rem; font-size: 1rem; }
+.meet-nav button:last-child { margin-left: auto; }
+.meet-wait { margin: 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.sense-bar { height: 0.8rem; border-radius: 999px; background: var(--field); border: 1px solid var(--line); overflow: hidden; }
+.sense-bar i { display: block; height: 100%; width: 0; background: var(--muted); border-radius: 999px; transition: width 60ms linear; }
+.sense-bar i[data-over="1"] { background: var(--gold); }
+.sense:not([data-state="ready"]) .sense-bar { display: none; }
+.sense-state { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.sense[data-state="ready"] .sense-state { color: var(--pine); }
+.sense[data-state="denied"] .sense-state, .sense[data-state="none"] .sense-state { color: var(--alarm); }
+.sense[data-picture="wait"] .sense-state { color: var(--muted); }
+.sense:is([data-picture="none"], [data-picture="dark"]) .sense-state { color: var(--alarm); }
+.sense .preview { width: 100%; max-width: 14rem; }
+/* The meeting is read, not played. */
+.stage:has(.panel[data-view="meet"]) :is(.prompt, .touch) { display: none; }
+/* Nothing to steer while the hint is read or the street is done, and a challenge is played with the one button. */
+.stage:has(.panel:is([data-view="knock"], [data-view="done"])) .touch, .stage:has(.panel[data-view="challenge"]) .stick { display: none; }
+.wish { margin: 0.2rem 0; text-align: center; font: 700 clamp(1.2rem, 2.4vw, 1.9rem)/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+.wish .word { display: inline-block; white-space: nowrap; }
+.wish .ch { padding: 0 0.04em; border-bottom: 3px solid transparent; color: var(--muted); }
+.wish .ch[data-state="done"] { color: var(--pine); }
+.wish .ch[data-state="next"] { color: var(--night); background: var(--gold); border-radius: 5px; }
+.wish[data-wrong="1"] .ch[data-state="next"] { background: #ff8a5c; }
+.typing { width: 100%; text-align: center; }
+.preview { justify-self: center; width: 8rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--line); background: var(--field); transform: scaleX(-1); }
+.panel .sensor { text-align: center; font-size: 0.82rem; }
+.panel .now { color: var(--ink); font-weight: 700; font-size: 1.05rem; text-align: center; }
+.panel .tally { text-align: center; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* Touch controls: the engine sets data-touch="on" on a touch device and --stick-x / --stick-y while the stick is dragged. */
+.touch { display: none; -webkit-tap-highlight-color: transparent; }
+[data-touch="on"] .touch { display: contents; }
+.stick, .bell { position: absolute; bottom: max(0.8rem, env(safe-area-inset-bottom)); opacity: 0.92; }
+.stick { left: max(0.8rem, env(safe-area-inset-left)); width: 124px; height: 124px; border-radius: 50%; background: var(--plate); border: 2px solid rgba(244, 241, 232, 0.3); }
+.stick i {
+  position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; pointer-events: none;
+  background: var(--muted); transform: translate(calc(var(--stick-x, 0) * 36px), calc(var(--stick-y, 0) * 36px));
+}
+.stick[data-active] i { background: var(--gold); }
+.bell { right: max(0.8rem, env(safe-area-inset-right)); width: 112px; height: 112px; border-radius: 50%; background: var(--cranberry); border: 3px solid var(--gold); color: #fff; font: 700 1.2rem var(--display); letter-spacing: 0.06em; }
+.bell[data-pressed] { filter: brightness(1.3); transform: scale(0.96); }
+.bell[data-live="off"] { background: var(--raised); border-color: var(--line); color: var(--muted); }
+.bell[data-live="on"] { box-shadow: 0 0 18px rgba(255, 201, 77, 0.5); }
+.bell[data-unused="on"] { visibility: hidden; }
+[data-touch="on"] .prompt { max-width: min(44rem, calc(100% - 17rem)); }
+
+/* The neighbourhood's name is for a window with room to spare. */
+@media (max-width: 1400px) {
+  .hood { display: none; }
+}
+/* A low window, such as a phone on its side: everything a size smaller, and no title. */
+@media (max-height: 520px) {
+  body:has(.game:not([hidden])) .top :is(h1, .home) { display: none; }
+  .stage { --scores-room: 7; }
+  .banner { font-size: 1.4rem; padding-top: calc(var(--top) + 12 * var(--u)); }
+  .panel[data-view="done"] { top: calc(var(--top) + 112 * var(--u)); }
+  .street { top: 0.6rem; }
+  .scores { top: 2.9rem; }
+  /* The cards start under the street bar and end above the stick. */
+  .panel[data-view="knock"], .panel[data-view="pick"] { top: max(4.3rem, calc(var(--top) + 60 * var(--u))); }
+  .panel[data-view="challenge"] { top: calc(var(--top) + 134 * var(--u)); }
+  .panel[data-view="pick"] .line:last-child, .panel .sensor { display: none; }
+  .preview { width: 6rem; }
+  .stage:has(.panel[data-view="meet"]) :is(.street, .scores) { display: none; }
+  .scores li { padding: 0.05rem 0.5rem; font-size: 0.8rem; }
+  .scores .note { display: none; }
+  .prompt { padding: 0.35rem 1rem 0.4rem; border-radius: 16px; }
+  .do { font-size: 1.05rem; }
+  .hud { font-size: 0.78rem; }
+  .stick { width: 104px; height: 104px; }
+  .bell { width: 100px; height: 100px; font-size: 1rem; }
+  .card .title { font-size: 1.05rem; }
+  .card .line, .challenge > .line { font-size: 0.82rem; }
+  /* The meeting sits under the header's buttons, and the card before a practice has the panel to itself. */
+  .panel[data-view="meet"] { top: calc(50% + 1.3rem); width: min(27rem, calc(100% - 1.6rem)); max-height: calc(100% - 3.4rem); transform: translate(-50%, -50%); }
+  .challenge-wrap:has(.card[data-tone="practice"]) .challenge, .card[data-tone="practice"] .kicker { display: none; }
+  .panel[data-view="challenge"]:has(.card[data-tone="practice"]), .panel[data-view="done"] { width: min(32rem, calc(100% - 17rem)); }
+  .panel[data-view="challenge"]:has(.card[data-tone="practice"]) { top: calc(var(--top) + 132 * var(--u)); }
+  .panel[data-view="challenge"]:has(.card[data-tone="practice"]) .card { padding: 0.5rem 1rem; }
+  .panel[data-view="challenge"]:has(.card[data-tone="practice"]) .title { font-size: 1.35rem; }
+  .panel[data-view="challenge"]:has(.card[data-tone="practice"]) .line { font-size: 0.92rem; }
+  .meet { --pad: 0.8rem; gap: 0.45rem; }
+  .meet-step { gap: 0.45rem; }
+  .meet-title { font-size: 1.2rem; }
+  .meet-beats { gap: 0.2rem; font-size: 0.86rem; }
+  .meet-keys { padding-top: 0.35rem; font-size: 0.86rem; line-height: 1.6; }
+  .meet-foot { gap: 0.35rem; padding-top: 0.45rem; }
+  .meet-nav button { min-height: 2.3rem; }
+}
+
+/* An upright screen: the street runs across the top under a tall sky, and the snow below it holds
+   the prompt, the cards and the controls. The page tells the view how much sky the header needs. */
+@media (max-aspect-ratio: 5/4) {
+  body:has(.game:not([hidden])) .top { padding: 0.3rem 0.6rem 0; }
+  .under { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--top) + 438 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.9rem 0.6rem max(0.6rem, env(safe-area-inset-bottom)); }
+  .prompt, [data-touch="on"] .prompt { position: static; transform: none; width: 100%; max-width: 30rem; padding: 0.45rem 0.7rem 0.5rem; border-radius: 16px; }
+  .do { font-size: 1.12rem; }
+  .hud { font-size: 0.82rem; }
+  .panel, .panel[data-view] { position: static; transform: none; width: 100%; max-width: 30rem; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .card { padding: 0.4rem 0.7rem; }
+  .card .kicker { font-size: 0.68rem; }
+  .card .title { font-size: 1.05rem; }
+  .card .line, .challenge > .line { font-size: 0.82rem; margin-top: 0.05rem; line-height: 1.3; }
+  [data-touch="on"] .touch { display: flex; flex: none; width: 100%; max-width: 30rem; justify-content: space-between; align-items: center; margin-top: auto; }
+  .stick, .bell { position: relative; bottom: auto; left: auto; right: auto; }
+  .stick { width: 112px; height: 112px; }
+  .bell { width: 104px; height: 104px; font-size: 1.05rem; }
+  /* The meeting takes the whole space under the scores. */
+  .stage:has(.panel[data-view="meet"]) .under { top: var(--top); }
+  /* A challenge's words lie beside its one button. */
+  .stage:has(.panel[data-view="challenge"]) .under { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); justify-items: stretch; align-items: start; gap: 0.45rem 0.6rem; }
+  .stage:has(.panel[data-view="challenge"]) .prompt { grid-column: 1 / -1; justify-self: center; }
+  .stage:has(.panel[data-view="challenge"]) .panel { grid-column: 1; grid-row: 2; max-width: none; max-height: 100%; }
+  [data-touch="on"] .stage:has(.panel[data-view="challenge"]) .touch { display: contents; }
+  .stage:has(.panel[data-view="challenge"]) .bell { grid-column: 2; grid-row: 2; align-self: end; }
+}
+/* A short upright phone has no room for a card beside the stick: the prompt says who steps up. */
+@media (max-aspect-ratio: 5/4) and (max-height: 640px) {
+  .panel[data-view="pick"] { display: none; }
+  .stick { width: 100px; height: 100px; }
+  .bell { width: 100px; height: 100px; }
+  /* Before a practice the card that explains it has the panel to itself; the prompt already says it is practice. */
+  .challenge-wrap:has(.card[data-tone="practice"]) .challenge, .card[data-tone="practice"] .kicker, .panel .sensor { display: none; }
+  .preview { width: 5.5rem; }
+}

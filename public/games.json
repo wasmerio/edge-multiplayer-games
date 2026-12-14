@@ -85,7 +85,7 @@
     "description": "Memorise disappearing stitch patterns and weave them back with three keys, racing friends for first-finish bonuses and double-point finales.",
     "players": "2 to 8",
     "source": "weekly-2026-10-12/",
-    "url": null
+    "url": "https://weekly-2026-10-12.wasmer.app"
   },
   {
     "slug": "weekly-2026-10-28",
@@ -94,5 +94,13 @@
     "players": "2 to 8",
     "source": "weekly-2026-10-28/",
     "url": "https://weekly-2026-10-28.wasmer.app"
+  },
+  {
+    "slug": "grumpy-neighbour",
+    "name": "Grumpy Neighbour",
+    "url": "https://grumpy-neighbour.wasmer.app",
+    "players": "1 to 8",
+    "description": "Go door to door as a team and cheer up every grumpy neighbour, one small silly challenge at a time.",
+    "source": "grumpy-neighbour/"
   }
 ]

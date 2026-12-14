@@ -1,0 +1,13 @@
+/* Heavy Parcel: the row of parcel buttons in the panel. */
+.heavy-parcel-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 8px; }
+.heavy-parcel-pick {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 84px; padding: 10px 14px;
+  font: inherit; font-weight: 800; color: var(--ink, #f4f1e8); background: var(--plate, #1b2440);
+  border: 2px solid var(--line, #44507a); border-radius: var(--radius, 12px); cursor: pointer; touch-action: manipulation;
+}
+.heavy-parcel-pick[hidden] { display: none; }
+.heavy-parcel-pick::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--parcel); }
+.heavy-parcel-pick:disabled { cursor: default; opacity: 0.55; }
+.heavy-parcel-pick[data-state="picked"] { opacity: 1; border-color: var(--gold, #ffc94d); }
+.heavy-parcel-pick[data-state="right"] { opacity: 1; border-color: var(--pine, #4fd1b5); color: var(--pine, #4fd1b5); }
+.heavy-parcel-pick[data-state="wrong"] { opacity: 1; border-color: #ff8a5c; color: #ff8a5c; }
